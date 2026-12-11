@@ -1,0 +1,50 @@
+[
+  {
+    "id": "D1",
+    "prompt": "¿Cuántas prácticas hay por programa y estado en 2026?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "practicas"}],
+      "dimensiones": [{"id": "programa"}, {"id": "estado"}], "filtros": [{"campo": "anio", "op": "=", "valor": 2026}],
+      "analisis": {"metodo": "frecuencias"}}
+  },
+  {
+    "id": "D2",
+    "prompt": "¿Cuánto valen los macroproyectos por tipo desde 2022?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "valor_macroproyectos", "agregacion": "suma"}],
+      "dimensiones": [{"id": "tipo_macroproyecto"}], "periodo": {"desde": "2022-01-01", "hasta": "2026-10-31"},
+      "analisis": {"metodo": "frecuencias", "relativas": true}}
+  },
+  {
+    "id": "D3",
+    "prompt": "¿Cuántos convenios vigentes tenemos por sector de la empresa?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "convenios_vigentes"}],
+      "dimensiones": [{"id": "sector"}], "analisis": {"metodo": "frecuencias"}}
+  },
+  {
+    "id": "D4",
+    "prompt": "¿La fuente de financiación depende del tipo de macroproyecto?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "macroproyectos"}],
+      "dimensiones": [{"id": "tipo_macroproyecto"}, {"id": "fuente_financiacion"}],
+      "periodo": {"desde": "2022-01-01", "hasta": "2026-10-31"},
+      "analisis": {"metodo": "chi_cuadrado", "variables": ["tipo_macroproyecto", "fuente_financiacion"], "alfa": 0.05}}
+  },
+  {
+    "id": "D5",
+    "prompt": "¿Cómo han variado los trabajos de grado semestre a semestre desde 2019?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "trabajos_grado"}],
+      "dimensiones": [{"id": "tiempo", "granularidad": "semestre"}],
+      "periodo": {"desde": "2019-01-01", "hasta": "2026-10-31"}, "analisis": {"metodo": "variacion"}}
+  },
+  {
+    "id": "D6",
+    "prompt": "¿Las consultorías más largas tienen más participantes?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "duracion_consultoria"}, {"id": "n_participantes"}],
+      "periodo": {"desde": "2023-01-01", "hasta": "2026-10-31"},
+      "analisis": {"metodo": "spearman", "variables": ["duracion_consultoria", "n_participantes"], "alfa": 0.05}}
+  },
+  {
+    "id": "D7",
+    "prompt": "¿Hay consultorías con una duración atípica?",
+    "spec": {"esquema": "ciumb.spec/1.0", "origen": "prompt", "metricas": [{"id": "duracion_consultoria"}],
+      "periodo": {"desde": "2023-01-01", "hasta": "2026-10-31"}, "analisis": {"metodo": "atipicos", "tecnica": "RIC", "k": 1.5}}
+  }
+]
