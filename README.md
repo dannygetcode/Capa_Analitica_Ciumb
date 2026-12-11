@@ -58,8 +58,8 @@ Si algo de la solicitud no se puede atender, no adivina: responde con la lista d
 ### Cómo lo ve el usuario
 
 El asistente es una **burbuja en la esquina inferior derecha**, disponible en todas las pantallas del sistema. Al
-pulsarla se abre el chat sin salir de la página. Es un prototipo: la pantalla la construye el equipo de integración
-y los datos son sintéticos.
+pulsarla se abre el chat sin salir de la página. Es un prototipo en escala de grises: la pantalla y sus
+colores los define el equipo de integración, y los datos son sintéticos.
 
 ![Asistente abierto sobre el sistema CIUMB](docs/diagramas/05-asistente-abierto.svg)
 

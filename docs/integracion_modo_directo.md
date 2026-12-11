@@ -65,8 +65,8 @@ quien lo pide antes de entregarlo.
 ### El asistente en la pantalla
 
 Prototipo en `docs/diagramas/04-asistente-cerrado.svg` y `05-asistente-abierto.svg`: un componente flotante en la
-esquina inferior derecha, montado una sola vez en la plantilla general del front. Los colores son del prototipo; el
-componente debe usar los del sistema.
+esquina inferior derecha, montado una sola vez en la plantilla general del front. El prototipo va en escala de
+grises a propósito: el componente debe usar los colores del sistema.
 
 | Punto | Qué tener en cuenta |
 |---|---|

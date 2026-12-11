@@ -23,8 +23,8 @@ PALETA_DATOS: tuple[str, ...] = (
     "#C9D3E6",
     "#595959",
 )
-"""Colores de las series, en orden. El primero es el azul de datos; solo azules, negro y grises, como el
-prototipo del asistente (D-34); ninguno es el rojo de la marca."""
+"""Colores de las series, en orden. El primero es el azul de datos; solo azules, negro y grises (D-34);
+ninguno es el rojo de la marca."""
 
 ESCALA_CALOR = "Blues"
 """Mapa de color secuencial (Matplotlib y Plotly) para los mapas de calor."""

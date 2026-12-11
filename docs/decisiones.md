@@ -369,7 +369,7 @@ D-09 a D-17 se resolvieron con la opción mínima. La lista original se conserva
   del diseño aprobado.
 - La API devuelve la imagen del gráfico si la petición trae `incluir_grafico: true`. Va apagado por defecto porque
   hacia la capa de IA solo viajan agregados (invariante 4) y una dispersión dibuja registros individuales.
-- Los gráficos usan los colores del prototipo (azules, negro y grises). Las barras de una sola categoría son
+- El prototipo va en escala de grises para no sugerir colores de la interfaz. Los gráficos usan azules, negro y grises. Las barras de una sola categoría son
   horizontales, con el valor al final.
 - Consecuencia: el contrato 2.0.0 no cambia y las peticiones existentes responden igual.
 
