@@ -3,7 +3,7 @@
 `CapaSemantica` es el objeto en memoria que usan el validador de specs y el compilador. Se construye desde la
 semilla (`semantica.semilla.capa_semilla`) o desde las tablas `rpt_metrica`, `rpt_dimension` y
 `rpt_compatibilidad` (`semantica.almacen.leer_capa`). Al construirse comprueba que cada tabla y columna exista
-en el esquema `ana_`: es la lista blanca de identificadores del compilador.
+en el catálogo (`semantica.catalogo`): es la lista blanca de identificadores del compilador.
 """
 
 from __future__ import annotations
@@ -15,6 +15,7 @@ from pydantic import BaseModel, ConfigDict, Field, model_validator
 from sqlalchemy import Column, Table
 
 from ciumb_analitica.dw import esquema as dw
+from ciumb_analitica.semantica import catalogo
 from ciumb_analitica.semantica.expresion import Expresion, analizar
 from ciumb_analitica.spec.modelos import METODOS_ANALISIS, PATRON_CODIGO, Agregacion, Granularidad, TipoGrafico
 
@@ -69,7 +70,7 @@ class Metrica(_Base):
 
     @property
     def tabla(self) -> Table:
-        return dw.tabla(self.hecho_o_agregado)
+        return catalogo.tabla(self.hecho_o_agregado)
 
     @property
     def es_conteo(self) -> bool:
@@ -120,7 +121,7 @@ class Dimension(_Base):
 
     @property
     def tabla(self) -> Table:
-        return dw.tabla(self.nombre_tabla)
+        return catalogo.tabla(self.nombre_tabla)
 
     @property
     def columna(self) -> Column:
@@ -146,9 +147,9 @@ class Dimension(_Base):
 
 def _exigir_columnas(tabla: str, columnas: tuple[str, ...], codigo: str) -> None:
     try:
-        t = dw.tabla(tabla)
+        t = catalogo.tabla(tabla)
     except KeyError:
-        raise ValueError(f"{codigo}: la tabla '{tabla}' no existe en el esquema ana_") from None
+        raise ValueError(f"{codigo}: la tabla '{tabla}' no existe en el catálogo") from None
     faltan = [c for c in columnas if c not in t.c]
     if faltan:
         raise ValueError(f"{codigo}: columnas inexistentes en {tabla}: {faltan}")

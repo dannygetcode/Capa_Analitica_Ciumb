@@ -6,7 +6,8 @@ Garantías (invariantes 2, 3 y 6):
 - Identificadores: solo tablas y columnas de `dw.esquema` alcanzadas a través de la capa semántica. Ningún
   texto de la spec se interpola en el SQL.
 - Valores: todos viajan como parámetros con nombre (`p1`, `p2`…), incluidos los del alcance.
-- Solo SELECT sobre el esquema `ana_`, con límite de filas.
+- Solo SELECT, con límite de filas. Se lee de `ana_` o, en modo directo, de las tablas virtuales que se anteponen a
+  la consulta como `WITH` (D-33). Cada métrica dice de cuál; el resto del compilador no distingue.
 - Determinismo: misma spec resuelta -> mismo SQL y mismos parámetros -> misma huella (caché RF-13,
   reproducción RNF-11).
 
@@ -31,11 +32,13 @@ from dataclasses import dataclass
 from datetime import date
 
 import pandas as pd
-from sqlalchemy import Column, Connection, Float, Select, Table, and_, bindparam, cast, func, select
+from sqlalchemy import DOUBLE, Column, Connection, Float, Select, Table, and_, bindparam, cast, func, select
 from sqlalchemy.engine.default import DefaultDialect
 
+from ciumb_analitica.directo import vistas as directo
 from ciumb_analitica.dw import esquema as dw
 from ciumb_analitica.dw.tiempo import sk_fecha
+from ciumb_analitica.semantica import catalogo
 from ciumb_analitica.semantica.expresion import Expresion
 from ciumb_analitica.semantica.modelos import CapaSemantica, Dimension, Metrica, alcanzable
 from ciumb_analitica.seudonimo import seudonimizar
@@ -75,7 +78,7 @@ class Consulta:
     """Una sentencia SELECT compilada.
 
     nombre: `principal` o `prueba`; con varias tablas, `principal:<tabla>`.
-    tabla: hecho o agregado de `ana_` que se lee.
+    tabla: hecho o agregado que se lee.
     sentencia: objeto SQLAlchemy Core listo para ejecutar.
     sql / parametros: texto con parámetros con nombre y sus valores (para la huella y `rpt_resultado`).
     columnas: nombres de las columnas del resultado, según `spec.convenciones`.
@@ -138,11 +141,13 @@ def compilar(
     *,
     sal: str | None = None,
     limite_filas: int = LIMITE_FILAS_DEFECTO,
+    hoy: date | None = None,
 ) -> PlanConsulta:
     """Compila una spec resuelta (salida de `spec.validador.validar`).
 
     Entradas: `spec` válida; `capa` semántica (lista blanca); `sal` de seudonimización, obligatoria solo si el
-    rol es tutor o consultor; `limite_filas`, tope de filas por consulta (invariante 3).
+    rol es tutor o consultor; `limite_filas`, tope de filas por consulta (invariante 3); `hoy`, fecha de la
+    solicitud, que el modo directo usa para el estado de los convenios (por defecto, la de corte).
     Salida: `PlanConsulta`. Lanza `ErrorCompilacion` si la spec nombra algo que la capa no tiene o si el
     alcance no se puede aplicar.
     """
@@ -155,6 +160,7 @@ def compilar(
         dimensiones.append(DimensionSpec(id=variables[1]))  # la variable de agrupación acompaña a cada registro
 
     params = _Parametros()
+    hoy = hoy or spec.corte
     consultas: list[Consulta] = []
 
     grupos: dict[str, list[tuple[Metrica, MetricaResuelta, Expresion]]] = {}
@@ -165,12 +171,22 @@ def compilar(
         nombre = CONSULTA_PRINCIPAL if len(grupos) == 1 else f"{CONSULTA_PRINCIPAL}:{nombre_tabla}"
         consultas.append(
             _consulta(
-                capa, spec, nombre, dw.tabla(nombre_tabla), grupo, dimensiones, spec.nivel, params, sal, limite_filas
-            )
+                capa,
+                spec,
+                nombre,
+                catalogo.tabla(nombre_tabla),
+                grupo,
+                dimensiones,
+                spec.nivel,
+                params,
+                sal,
+                limite_filas,
+                hoy,
+            )  # fmt: skip
         )
 
     if metodo == "chi_cuadrado":
-        consultas.append(_consulta_prueba(capa, spec, metricas, variables, params, sal, limite_filas))
+        consultas.append(_consulta_prueba(capa, spec, metricas, variables, params, sal, limite_filas, hoy))
 
     canonico = json.dumps(
         [{"nombre": c.nombre, "sql": c.sql, "parametros": _serializable(c.parametros)} for c in consultas],
@@ -253,7 +269,7 @@ def _elegir_tabla(
     if puede_agregado:
         necesarias = _dimensiones_necesarias(capa, spec, dimensiones)
         for alterno in metrica.agregados:
-            tabla = dw.tabla(alterno.tabla)
+            tabla = catalogo.tabla(alterno.tabla)
             if all(alcanzable(metrica, d, tabla=tabla) for d in necesarias):
                 return tabla, alterno.expresion
     return metrica.tabla, metrica.expresion
@@ -272,8 +288,10 @@ class _Constructor:
         self.unidas: dict[str, Table] = {}
         self.condiciones: list = []
 
-    def columna_tiempo(self) -> Column:
-        return self.tabla.c[self.tabla.info["col_tiempo"]]
+    def columna_tiempo(self) -> Column | None:
+        """Columna del periodo, o `None` si el hecho es una foto del estado actual (modo directo, D-33)."""
+        nombre = self.tabla.info["col_tiempo"]
+        return self.tabla.c[nombre] if nombre else None
 
     def unir(self, dimension: Table) -> Table:
         if dimension is self.tabla:
@@ -292,7 +310,7 @@ class _Constructor:
 
     def columnas_de_agrupacion(self, capa: CapaSemantica, d: DimensionSpec) -> list[tuple[str, Column]]:
         if d.id == DIMENSION_TIEMPO:
-            tiempo = self.unir(dw.dim_tiempo)
+            tiempo = self.unir(_dimension(capa, DIMENSION_TIEMPO).tabla)
             granularidad = d.granularidad or Granularidad.MES
             return [(f"tiempo_{c}", tiempo.c[c]) for c in COLUMNAS_GRANULARIDAD[granularidad]]
         return [(d.id, self.columna_de(_dimension(capa, d.id)))]
@@ -328,7 +346,8 @@ def _condiciones_de_tiempo(spec: SpecResuelta, columna_tiempo: Column, params: _
 
 
 def _aplicar_filtros_y_alcance(c: _Constructor, capa: CapaSemantica, spec: SpecResuelta, sal: str | None) -> None:
-    c.condiciones += _condiciones_de_tiempo(spec, c.columna_tiempo(), c.params)
+    if (columna_tiempo := c.columna_tiempo()) is not None:
+        c.condiciones += _condiciones_de_tiempo(spec, columna_tiempo, c.params)
     for f in spec.filtros:
         dimension = _dimension(capa, f.campo)
         if dimension.binaria_de_metrica:
@@ -375,8 +394,12 @@ def _ultimo_corte(c: _Constructor, capa: CapaSemantica, spec: SpecResuelta, dime
     return c.columna_tiempo() == sub.scalar_subquery()
 
 
+_DECIMAL = Float().with_variant(DOUBLE(), "mysql", "mariadb")
+"""En MariaDB, FLOAT es de precisión simple (unas 7 cifras): un valor en pesos perdería dígitos."""
+
+
 def _a_decimal(expresion):
-    return cast(expresion, Float)
+    return cast(expresion, _DECIMAL)
 
 
 def _columnas_de_metrica(c: _Constructor, metrica: Metrica, resuelta: MetricaResuelta, e: Expresion, nivel: Nivel):
@@ -430,6 +453,7 @@ def _consulta(
     params: _Parametros,
     sal: str | None,
     limite_filas: int,
+    hoy: date,
 ) -> Consulta:
     c = _Constructor(tabla, params)
 
@@ -451,7 +475,7 @@ def _consulta(
             seleccion.append((COL_REGISTRO, grano[0]))
         if con_personas:
             seleccion.append((COL_PERSONA, tabla.c[con_personas]))
-        orden += [tabla.c[tabla.info["col_tiempo"]], *grano]
+        orden += [col for col in (c.columna_tiempo(), *grano) if col is not None]
     elif con_personas:
         seleccion.append((COL_N_PERSONAS, func.count(tabla.c[con_personas].distinct())))
 
@@ -460,10 +484,12 @@ def _consulta(
         c.condiciones.append(_ultimo_corte(c, capa, spec, dimensiones))
 
     sentencia = select(*[expresion.label(etiqueta) for etiqueta, expresion in seleccion]).select_from(c.origen)
-    sentencia = sentencia.where(and_(*c.condiciones))
+    sentencia = sentencia.where(and_(True, *c.condiciones))
     if nivel is Nivel.AGREGADO and agrupacion:
         sentencia = sentencia.group_by(*agrupacion)
     sentencia = sentencia.order_by(*orden).limit(params.nuevo(limite_filas + 1))
+    if virtuales := directo.ctes([tabla.name, *c.unidas], hoy):
+        sentencia = sentencia.add_cte(*virtuales)
 
     compilada = sentencia.compile(dialect=DefaultDialect(), compile_kwargs={"render_postcompile": True})
     return Consulta(
@@ -486,6 +512,7 @@ def _consulta_prueba(
     params: _Parametros,
     sal: str | None,
     limite_filas: int,
+    hoy: date,
 ) -> Consulta:
     """Tabla de contingencia del chi-cuadrado (D-06): agrupa por `analisis.variables`, no por `dimensiones`.
 
@@ -506,4 +533,4 @@ def _consulta_prueba(
         agrupar = [DimensionSpec(id=d.codigo) for d in dims]
     tabla, expresion = _elegir_tabla(capa, spec, metrica, resuelta, agrupar)
     grupo = [(metrica, resuelta, expresion)]
-    return _consulta(capa, spec, CONSULTA_PRUEBA, tabla, grupo, agrupar, Nivel.AGREGADO, params, sal, limite_filas)
+    return _consulta(capa, spec, CONSULTA_PRUEBA, tabla, grupo, agrupar, Nivel.AGREGADO, params, sal, limite_filas, hoy)
