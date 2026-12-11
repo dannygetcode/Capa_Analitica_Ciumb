@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1380" height="840" viewBox="0 0 1380 840">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,1 L11,6 L1,11" fill="none" stroke="#111111" stroke-width="1.4"/></marker>
+<marker id="filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,1.5 L11,6 L1,10.5 Z" fill="#111111"/></marker>
+<marker id="hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#111111" stroke-width="1.3"/></marker>
+<marker id="diamond" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#111111"/></marker>
+<marker id="odiamond" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#fff" stroke="#111111" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="30" y="85" width="210" height="80" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="214" y="93" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="210" y="97" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="210" y="105" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="135.0" y="110.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«sistema externo»</text>
+<text x="135.0" y="129.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Capa de IA</text>
+<text x="135.0" y="148.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">traduce y redacta</text>
+<rect x="30" y="270" width="210" height="80" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="214" y="278" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="210" y="282" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="210" y="290" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="135.0" y="295.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«sistema externo»</text>
+<text x="135.0" y="314.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Sistema CIUMB</text>
+<text x="135.0" y="333.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">Symfony y Vue</text>
+<circle cx="135" cy="442" r="12" fill="#fff" stroke="#111111" stroke-width="1.5"/>
+<polyline points="135,454 135,488" fill="none" stroke="#111111" stroke-width="1.50"/>
+<polyline points="113,466 157,466" fill="none" stroke="#111111" stroke-width="1.50"/>
+<polyline points="115,516 135,488 155,516" fill="none" stroke="#111111" stroke-width="1.50"/>
+<text x="135.0" y="536.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#111111">Administrador o</text>
+<text x="135.0" y="554.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="14.5" font-weight="normal" text-anchor="middle" fill="#111111">Investigador</text>
+<polyline points="135,425 135,350" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+<polyline points="135,270 135,165" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+<text x="145.0" y="222.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="start" fill="#111111">pregunta y actor</text>
+<polyline points="240,125 350,125" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+<text x="278.0" y="115.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="middle" fill="#111111">spec JSON</text>
+<rect x="315" y="60" width="1035" height="580" fill="none" stroke="#111111" stroke-width="2.0"/>
+<path d="M315,60 V30 H626.792 V60" fill="#fff" stroke="#111111" stroke-width="2.0"/>
+<text x="327.0" y="51.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="16" font-weight="bold" text-anchor="start" fill="#111111">«servicio» Motor de informes CIUMB</text>
+<rect x="350" y="85" width="965" height="80" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="1289" y="93" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1285" y="97" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1285" y="105" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="832.5" y="110.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="832.5" y="129.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">api</text>
+<text x="832.5" y="148.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">flujo.procesar llama a cada componente en el orden numerado</text>
+<rect x="350" y="230" width="220" height="85" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="544" y="238" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="540" y="242" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="540" y="250" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="460.0" y="257.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="460.0" y="276.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">1. spec y semantica</text>
+<text x="460.0" y="295.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">valida lo que se pide</text>
+<polyline points="460,165 460,230" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="598" y="230" width="220" height="85" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="792" y="238" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="788" y="242" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="788" y="250" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="708.0" y="257.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="708.0" y="276.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">2. compilador</text>
+<text x="708.0" y="295.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">arma el SQL</text>
+<polyline points="708,165 708,230" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="847" y="230" width="220" height="85" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="1041" y="238" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1037" y="242" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1037" y="250" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="957.0" y="257.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="957.0" y="276.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">3. motor, ml y graficos</text>
+<text x="957.0" y="295.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">calcula las cifras</text>
+<polyline points="957,165 957,230" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="1095" y="230" width="220" height="85" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="1289" y="238" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1285" y="242" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1285" y="250" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="1205.0" y="257.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="1205.0" y="276.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">4. contrato y validador</text>
+<text x="1205.0" y="295.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">coteja cada cifra</text>
+<polyline points="1205,165 1205,230" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="1095" y="370" width="220" height="85" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1205.0" y="397.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="1205.0" y="416.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">5. exportacion</text>
+<text x="1205.0" y="435.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">PDF, DOCX, XLSX, HTML, CSV</text>
+<rect x="1095" y="510" width="220" height="85" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="1289" y="518" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1285" y="522" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="1285" y="530" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="1205.0" y="537.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="1205.0" y="556.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">6. trazabilidad</text>
+<text x="1205.0" y="575.7" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">solicitudes y huellas</text>
+<polyline points="1300,165 1300,200 1333,200 1333,552 1315,552" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<polyline points="1333,412 1315,412" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<rect x="463" y="460" width="220" height="95" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<rect x="657" y="468" width="16" height="20" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="653" y="472" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<rect x="653" y="480" width="8" height="4" fill="#FFFFFF" stroke="#111111" stroke-width="1.1"/>
+<text x="573.0" y="483.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="573.0" y="502.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">directo</text>
+<text x="573.0" y="521.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">tablas virtuales dir_*</text>
+<text x="573.0" y="540.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">MODO_DATOS=directo</text>
+<rect x="733" y="460" width="220" height="95" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="843.0" y="483.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«component»</text>
+<text x="843.0" y="502.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">etl y dw</text>
+<text x="843.0" y="521.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">carga nocturna de ana_*</text>
+<text x="843.0" y="540.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">MODO_DATOS=datawarehouse</text>
+<polyline points="668,315 668,390 573,390 573,460" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="583.0" y="430.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="start" fill="#111111">«use»</text>
+<polyline points="748,315 748,390 843,390 843,460" fill="none" stroke="#111111" stroke-width="1.30" stroke-dasharray="6 4" marker-end="url(#open)"/>
+<text x="853.0" y="430.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="start" fill="#111111">«use»</text>
+<path d="M463,712 V798 A110.0,12 0 0 0 683,798 V712" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="573.0" cy="712" rx="110.0" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="573.0" y="748.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«database»</text>
+<text x="573.0" y="767.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Base del CIUMB</text>
+<text x="573.0" y="786.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">MariaDB 10.11</text>
+<path d="M733,712 V798 A110.0,12 0 0 0 953,798 V712" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="843.0" cy="712" rx="110.0" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="843.0" y="748.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«database»</text>
+<text x="843.0" y="767.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Datawarehouse</text>
+<text x="843.0" y="786.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">PostgreSQL, ana_</text>
+<path d="M1095,712 V798 A110.0,12 0 0 0 1315,798 V712" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<ellipse cx="1205.0" cy="712" rx="110.0" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="1205.0" y="748.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«database»</text>
+<text x="1205.0" y="767.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Almacén propio</text>
+<text x="1205.0" y="786.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">rpt_ (SQLite o PostgreSQL)</text>
+<polyline points="573,555 573,700" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+<text x="583.0" y="675.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="start" fill="#111111">solo SELECT</text>
+<polyline points="843,555 843,700" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+<polyline points="1205,595 1205,700" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+</svg>

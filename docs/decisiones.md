@@ -342,6 +342,25 @@ D-09 a D-17 se resolvieron con la opción mínima. La lista original se conserva
 - En Windows, la primera segmentación de un proceso tardó 21 s (arranque de scikit-learn/OpenBLAS); en Linux,
   P8 completo tarda 1,9 s.
 
+### D-33 · Modo directo sobre la base real del CIUMB (2026-12-10)
+- Contexto: la base real es MariaDB 10.11 (esquema v3.9) y difiere del modelo inferido. Operar un PostgreSQL y un
+  ETL nocturno encarece el servicio. El modo datawarehouse sigue siendo el de la sustentación.
+- Decisión: `MODO_DATOS=directo` consulta a demanda la base real. `directo/vistas.py` define tablas virtuales
+  `dir_*` como CTE sobre una lista blanca de columnas; el compilador las usa como cualquier otra tabla.
+- Alternativas descartadas: vistas en MariaDB (exigen permiso de escritura en la base del CIUMB); ETL desde MariaDB
+  (no baja el costo); un segundo compilador (duplica lo más delicado del motor).
+- Invariantes que cambian, solo en este modo: el 3 (se lee la base real, `READ ONLY` y con lista blanca) y el 5 (la
+  minimización ocurre en la consulta). El NIT no se lee; los ids de personas solo se usan para contar.
+- `rpt_` vive en un SQLite propio del motor. El modo directo rechaza una `DATABASE_URL_RPT` de MariaDB.
+- Roles: Administrador -> administrador e Investigador -> directivo; los demás, 403. El Investigador tiene más acceso
+  que en el backend, por decisión del proyecto. El `alcance` de la spec se ignora: manda `actor`.
+- Cambios en código compartido: el compilador admite hechos sin fecha (foto del estado actual, con el aviso
+  `ESTADO_ACTUAL`), las dimensiones de texto vacías se muestran como «Sin dato» y en MariaDB los decimales usan
+  DOUBLE (FLOAT es de precisión simple y alteraba los valores en pesos). El SQL de P1 a P9 en modo datawarehouse
+  tiene la misma huella que antes.
+- Consecuencia: de P1 a P10 solo tienen fuente P2, P7 y P8, menos de los cinco previstos. Se agregaron siete
+  prompts (D1 a D7) sobre datos que sí existen. El detalle está en `docs/integracion_modo_directo.md`.
+
 ## Lista original de contradicciones y huecos (resueltos arriba)
 1. **dim_tiempo:** la Figura 7 y la Tabla 16 usan `día`/`año`; la Figura 8 usa `anio` y agrega `nombre_mes`.
    Convención del repo (sin tildes): `anio`, `dia`.

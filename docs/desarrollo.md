@@ -44,3 +44,9 @@ acordarlo con las demás partes.
 - Rol de base de datos con escritura solo en `rpt_`.
 - Las otras 10 plantillas base.
 - Colores definitivos según el manual de marca.
+- Probar el modo directo con los datos reales del CIUMB.
+
+## Al cambiar el modo directo
+
+SQLite no detecta diferencias propias de MariaDB, como la precisión de FLOAT o el redondeo de los promedios de
+enteros. Antes de aceptar una métrica nueva, correr `tests/directo` con `MARIADB_URL_PRUEBA` (ver el README).

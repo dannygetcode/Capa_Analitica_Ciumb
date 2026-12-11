@@ -27,5 +27,7 @@ Estados: [x] hecho · [~] en curso · [ ] pendiente. El detalle de cada historia
 - [x] Exportación PDF, DOCX, XLSX, HTML y CSV con identidad UMB. PDF probado en Linux (Docker) y por HTTP; en Windows la API responde 503 para PDF (D-32).
 - [x] Orquestación del flujo (`api/flujo.py`, capa de IA como puerto `Redactor`), rutas de la API con token de servicio, trazabilidad en `rpt_` y caché de narrativa por huella (D-28). P1–P10 de punta a punta en `tests/api/test_flujo.py` (modo degradado y con IA simulada).
 
+- [x] Modo directo sobre el esquema real v3.9 en MariaDB, sin ETL (D-33): 25 métricas, roles por actor, pruebas y guía de integración. Falta probarlo con los datos reales.
+
 ## Sprint 4 (14–19 dic): evaluación
 - [~] Pruebas de aceptación P1–P10: el resultado, el gráfico final y los avisos de la Tabla 22 ya se comprueban de punta a punta (`tests/api/test_flujo.py`). También corren por HTTP contra el servicio en Docker y PostgreSQL. Faltan las métricas de los objetivos (Tabla 2) y la IA real.
