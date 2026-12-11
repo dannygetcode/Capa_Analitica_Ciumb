@@ -18,7 +18,9 @@ El código las cita como «invariante N».
 Antes de cambiar `spec/`, `contrato/`, `validador_cifras/`, `schemas/` o el DDL de `ana_` y `rpt_`, hay que
 acordarlo con las demás partes.
 
-## Levantar el entorno con PostgreSQL
+## Levantar el modo datawarehouse (PostgreSQL propio del motor)
+
+No hace falta para conectarse a la base MariaDB del CIUMB: para eso, ver `docs/integracion_modo_directo.md`.
 
 1. `uv sync`
 2. `cp .env.example .env` y completar las contraseñas y `SAL_SEUDONIMIZACION` (16 caracteres o más).

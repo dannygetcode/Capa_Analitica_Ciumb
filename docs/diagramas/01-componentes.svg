@@ -118,7 +118,7 @@
 <ellipse cx="843.0" cy="712" rx="110.0" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
 <text x="843.0" y="748.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«database»</text>
 <text x="843.0" y="767.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">Datawarehouse</text>
-<text x="843.0" y="786.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">PostgreSQL, ana_</text>
+<text x="843.0" y="786.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="middle" fill="#111111">PostgreSQL del motor</text>
 <path d="M1095,712 V798 A110.0,12 0 0 0 1315,798 V712" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
 <ellipse cx="1205.0" cy="712" rx="110.0" ry="12" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
 <text x="1205.0" y="748.2" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«database»</text>

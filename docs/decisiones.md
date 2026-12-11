@@ -14,6 +14,7 @@ Formato breve tipo ADR. Cada decisión: contexto, decisión, consecuencia. Las d
 - Decisión: `psycopg[binary]` (LGPL, código abierto, costo cero) va como extra `postgres` y en el grupo `dev`.
   Las dependencias base son agnósticas al motor; cuando se confirme el motor real se agrega su controlador como otro extra.
 - Consecuencia: `uv sync` instala psycopg en desarrollo; el despliegue debe instalar el extra que corresponda.
+- Actualización (2026-12-10): la base del CIUMB es MariaDB; su controlador es el extra `mariadb` (D-33).
 
 ## D-03 · Herramientas de desarrollo fuera de la Tabla 19 (2026-11-11)
 - Decisión: ruff, pre-commit, httpx (lo exige `fastapi.testclient`) y Faker van solo en el grupo `dev`.

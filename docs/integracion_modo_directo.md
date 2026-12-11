@@ -2,6 +2,9 @@
 
 Para el equipo de integración. El motor no cambia nada en `ciumb-backend` ni en `ciumb-frontend`.
 
+**Solo interviene MariaDB.** Este modo no usa PostgreSQL. Las menciones a PostgreSQL en otros documentos se refieren
+a la base propia del motor en el modo `datawarehouse`, que integración no tiene que instalar.
+
 ## 1. Qué necesita el motor
 
 | Qué | Quién lo entrega |
@@ -24,6 +27,8 @@ GRANT SELECT ON <base>.project TO 'motor_informes'@'<ip del motor>';
 `sector`, `user`.
 
 ### Variables de entorno
+
+La plantilla es `.env.directo.example`.
 
 | Variable | Valor |
 |---|---|

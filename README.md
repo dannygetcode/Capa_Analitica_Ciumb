@@ -82,12 +82,17 @@ Se elige con la variable `MODO_DATOS`. Todo lo demás es igual en los dos.
 
 | | `datawarehouse` (por defecto) | `directo` |
 |---|---|---|
-| De dónde lee | Esquema `ana_` en PostgreSQL | Base MariaDB del CIUMB (esquema v3.9) |
-| Qué necesita correr | PostgreSQL y un ETL nocturno | Solo el motor |
+| De dónde lee | PostgreSQL propio del motor, esquema `ana_` | Base MariaDB del CIUMB (esquema v3.9) |
+| Qué necesita correr | PostgreSQL y un ETL nocturno | Solo el motor. **Sin PostgreSQL** |
+| Configuración | `.env.example` | `.env.directo.example` |
 | Frescura | Del último ETL | Al momento |
 | Modelo de datos | El inferido en el diseño | El real |
 | Historia | Cortes mensuales | La que guarde el sistema |
 | Para qué sirve | Diseño aprobado y sustentación | Operar con el sistema real a bajo costo |
+
+> **¿Por qué aparece PostgreSQL si el CIUMB usa MariaDB?** El sistema del CIUMB usa solo MariaDB. El PostgreSQL es
+> una base aparte, propia del motor, que viene del diseño original: guarda una copia preparada para análisis. Para
+> conectarse al sistema real se usa el modo `directo`, que no lo necesita.
 
 ### Cómo funciona el modo directo
 
@@ -129,7 +134,7 @@ Todas las decisiones y sus motivos: [docs/decisiones.md](docs/decisiones.md).
 ## Usar la API
 
 ```bash
-cp .env.example .env     # completar las variables
+cp .env.directo.example .env     # con la base MariaDB del CIUMB; completar las variables
 uv run --env-file .env uvicorn ciumb_analitica.api.app:app
 ```
 
@@ -239,9 +244,10 @@ docker stop mariadb_prueba
 </details>
 
 <details>
-<summary>Modo datawarehouse completo (PostgreSQL y ETL)</summary>
+<summary>Modo datawarehouse: base propia del motor en PostgreSQL (opcional)</summary>
 
 ```bash
+cp .env.example .env                       # completar las variables
 docker compose up -d --wait db             # PostgreSQL de desarrollo
 uv run python -m datos_sinteticos.generar  # datos sintéticos del modelo inferido
 uv run --env-file .env python -m ciumb_analitica.etl --historico 2019-01
