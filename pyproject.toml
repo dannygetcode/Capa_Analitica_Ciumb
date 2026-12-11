@@ -27,8 +27,9 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-# Controlador de BD. El motor del CIUMB no está confirmado (ver docs/decisiones.md, D-02).
+# Controladores de BD: PostgreSQL para el modo datawarehouse y MariaDB (base real del CIUMB) para el modo directo.
 postgres = ["psycopg[binary]>=3.2"]
+mariadb = ["pymysql>=1.1"]
 
 [dependency-groups]
 dev = [
@@ -38,6 +39,7 @@ dev = [
     "pre-commit>=4.0",
     "faker>=30",            # solo para datos_sinteticos/
     "psycopg[binary]>=3.2", # BD de desarrollo en Docker
+    "pymysql>=1.1",         # pruebas del modo directo contra MariaDB
 ]
 
 [build-system]

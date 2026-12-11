@@ -8,22 +8,23 @@ PROVISIONALES hasta recibir el manual de marca de la UMB (D-27); cambiarlos aqu√
 from __future__ import annotations
 
 ROJO_UMB = "#B0131E"
-AZUL_DATOS = "#1F3A5F"
-GRIS_TEXTO = "#333333"
+AZUL_DATOS = "#1F3864"
+GRIS_TEXTO = "#1A1A1A"
 GRIS_SUAVE = "#8C8C8C"
 FONDO_TABLA = "#F2F2F2"
 
 PALETA_DATOS: tuple[str, ...] = (
     AZUL_DATOS,
-    "#4C78A8",
-    "#72B7B2",
-    "#9D755D",
-    "#B279A2",
-    "#54A24B",
-    "#EECA3B",
-    "#79706E",
+    "#8FAADC",
+    "#1A1A1A",
+    "#2E75B6",
+    "#A6A6A6",
+    "#5B7DB8",
+    "#C9D3E6",
+    "#595959",
 )
-"""Colores de las series, en orden. El primero es el azul de datos; ninguno es el rojo de la marca."""
+"""Colores de las series, en orden. El primero es el azul de datos; solo azules, negro y grises, como el
+prototipo del asistente (D-34); ninguno es el rojo de la marca."""
 
 ESCALA_CALOR = "Blues"
 """Mapa de color secuencial (Matplotlib y Plotly) para los mapas de calor."""

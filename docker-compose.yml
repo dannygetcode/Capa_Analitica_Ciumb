@@ -1,4 +1,5 @@
-# PostgreSQL de desarrollo con datos sintéticos. El motor real del CIUMB no está confirmado.
+# PostgreSQL propio del motor, con datos sintéticos (modo datawarehouse). El sistema del CIUMB usa MariaDB y no
+# necesita este contenedor: ver el modo directo en el README.
 services:
   db:
     image: postgres:16

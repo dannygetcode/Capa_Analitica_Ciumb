@@ -12,12 +12,14 @@ ENV UV_LINK_MODE=copy UV_COMPILE_BYTECODE=1 PYTHONUNBUFFERED=1
 
 # Dependencias primero (capa en caché); luego el código.
 COPY pyproject.toml uv.lock README.md ./
-RUN uv sync --frozen --no-install-project --no-dev --extra postgres
+RUN uv sync --frozen --no-install-project --no-dev --extra postgres --extra mariadb
 COPY src ./src
-RUN uv sync --frozen --no-dev --extra postgres
+RUN uv sync --frozen --no-dev --extra postgres --extra mariadb
 
-# Usuario sin privilegios.
-RUN useradd --create-home servicio && mkdir -p /app/informes_generados && chown servicio /app/informes_generados
+# Usuario sin privilegios. Escribe en /app (rpt_motor.db del modo directo), en /app/datos y en los informes.
+RUN useradd --create-home servicio \
+    && mkdir -p /app/informes_generados /app/datos \
+    && chown servicio /app /app/informes_generados /app/datos
 USER servicio
 
 EXPOSE 8000

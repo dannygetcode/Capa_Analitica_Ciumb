@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" xml:space="preserve" width="1480" height="600" viewBox="0 0 1480 600">
+<defs>
+<marker id="open" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="12" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,1 L11,6 L1,11" fill="none" stroke="#111111" stroke-width="1.4"/></marker>
+<marker id="filled" viewBox="0 0 12 12" refX="11" refY="6" markerWidth="11" markerHeight="11" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,1.5 L11,6 L1,10.5 Z" fill="#111111"/></marker>
+<marker id="hollow" viewBox="0 0 16 16" refX="15" refY="8" markerWidth="16" markerHeight="16" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,1 L15,8 L1,15 Z" fill="#fff" stroke="#111111" stroke-width="1.3"/></marker>
+<marker id="diamond" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#111111"/></marker>
+<marker id="odiamond" viewBox="0 0 20 12" refX="1" refY="6" markerWidth="20" markerHeight="12" orient="auto-start-reverse" markerUnits="userSpaceOnUse">
+<path d="M1,6 L10,1 L19,6 L10,11 Z" fill="#fff" stroke="#111111" stroke-width="1.2"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#ffffff"/>
+<rect x="20" y="30" width="400" height="550" rx="0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="32.0" y="52.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="14.5" font-weight="normal" text-anchor="start" fill="#111111">1. Tablas reales (se leen 14 de 21)</text>
+<rect x="60" y="70" width="320" height="92" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="220.0" y="87.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«table»</text>
+<text x="220.0" y="106.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">project</text>
+<polyline points="60,114 380,114" fill="none" stroke="#111111" stroke-width="1.10"/>
+<text x="70.0" y="132.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">project_kind, status, cohort</text>
+<text x="70.0" y="150.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">id_academic_program, deleted_at</text>
+<polyline points="60,162 380,162" fill="none" stroke="#111111" stroke-width="1.10"/>
+<rect x="60" y="190" width="320" height="74" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="220.0" y="207.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«table»</text>
+<text x="220.0" y="226.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">academic_program</text>
+<polyline points="60,234 380,234" fill="none" stroke="#111111" stroke-width="1.10"/>
+<text x="70.0" y="252.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">name, level</text>
+<polyline points="60,264 380,264" fill="none" stroke="#111111" stroke-width="1.10"/>
+<rect x="60" y="292" width="320" height="74" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="220.0" y="309.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«table»</text>
+<text x="220.0" y="328.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">project_user</text>
+<polyline points="60,336 380,336" fill="none" stroke="#111111" stroke-width="1.10"/>
+<text x="70.0" y="354.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">id_user (solo para contar)</text>
+<polyline points="60,366 380,366" fill="none" stroke="#111111" stroke-width="1.10"/>
+<path d="M60,404 H366 L380,418 V470 H60 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<path d="M366,404 V418 H380" fill="none" stroke="#111111" stroke-width="1.1"/>
+<text x="70.0" y="426.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">Nunca se leen: nombres, correos,</text>
+<text x="70.0" y="444.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">documentos, teléfonos ni títulos</text>
+<rect x="500" y="30" width="420" height="550" rx="0" fill="none" stroke="#111111" stroke-width="1.2" stroke-dasharray="6 4"/>
+<text x="512.0" y="52.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="14.5" font-weight="normal" text-anchor="start" fill="#111111">2. Tablas virtuales (cláusula WITH)</text>
+<rect x="540" y="70" width="340" height="92" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="710.0" y="87.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«hecho»</text>
+<text x="710.0" y="106.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">dir_practica</text>
+<polyline points="540,114 880,114" fill="none" stroke="#111111" stroke-width="1.10"/>
+<text x="550.0" y="132.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">sk_fecha, estado, id_programa, ...</text>
+<text x="550.0" y="150.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">activo, finalizado, en_prorroga</text>
+<polyline points="540,162 880,162" fill="none" stroke="#111111" stroke-width="1.10"/>
+<rect x="540" y="270" width="340" height="74" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="1.4"/>
+<text x="710.0" y="287.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="12.5" font-weight="normal" text-anchor="middle" fill="#111111">«dimensión»</text>
+<text x="710.0" y="306.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="15" font-weight="bold" text-anchor="middle" fill="#111111">dir_programa</text>
+<polyline points="540,314 880,314" fill="none" stroke="#111111" stroke-width="1.10"/>
+<text x="550.0" y="332.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">programa, nivel</text>
+<polyline points="540,344 880,344" fill="none" stroke="#111111" stroke-width="1.10"/>
+<polyline points="710,162 710,270" fill="none" stroke="#111111" stroke-width="1.30"/>
+<text x="722.0" y="182.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="start" fill="#111111">0..*</text>
+<text x="722.0" y="258.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.0" font-weight="normal" text-anchor="start" fill="#111111">0..1</text>
+<path d="M540,420 H866 L880,434 V504 H540 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<path d="M866,420 V434 H880" fill="none" stroke="#111111" stroke-width="1.1"/>
+<text x="550.0" y="442.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">Aquí viven las reglas del backend:</text>
+<text x="550.0" y="460.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">borrado lógico, estados en vigor,</text>
+<text x="550.0" y="478.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">ventana de 30 días</text>
+<rect x="1000" y="70" width="450" height="210" rx="0" fill="#fff" stroke="#111111" stroke-width="2.2"/>
+<rect x="1000" y="70" width="450" height="30" rx="0" fill="#FFFFFF" stroke="#111111" stroke-width="2.2"/>
+<text x="1010" y="90" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="14.5" fill="#111111"><tspan font-weight="bold">3. Consulta del informe</tspan></text>
+<rect x="1015" y="118" width="420" height="116" rx="0" fill="#FAFAFA" stroke="#BBBBBB" stroke-width="1"/>
+<text x="1023.0" y="137.0" font-family="Consolas,'Liberation Mono','Courier New',monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111111">WITH dir_practica AS (...),</text>
+<text x="1023.0" y="154.0" font-family="Consolas,'Liberation Mono','Courier New',monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111111">     dir_programa AS (...)</text>
+<text x="1023.0" y="171.0" font-family="Consolas,'Liberation Mono','Courier New',monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111111">SELECT programa, count(*)</text>
+<text x="1023.0" y="188.0" font-family="Consolas,'Liberation Mono','Courier New',monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111111">FROM dir_practica</text>
+<text x="1023.0" y="205.0" font-family="Consolas,'Liberation Mono','Courier New',monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111111">LEFT JOIN dir_programa ...</text>
+<text x="1023.0" y="222.0" font-family="Consolas,'Liberation Mono','Courier New',monospace" font-size="12.5" font-weight="normal" text-anchor="start" fill="#111111">GROUP BY programa</text>
+<path d="M1000,330 H1436 L1450,344 V414 H1000 Z" fill="#FFFFFF" stroke="#111111" stroke-width="1.2"/>
+<path d="M1436,330 V344 H1450" fill="none" stroke="#111111" stroke-width="1.1"/>
+<text x="1010.0" y="352.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">El compilador es el mismo de siempre.</text>
+<text x="1010.0" y="370.0" font-family="'Liberation Serif','Times New Roman',Times,serif" font-size="13.5" font-weight="normal" text-anchor="start" fill="#111111">En modo directo solo antepone el WITH.</text>
+<polyline points="420,150 500,150" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+<polyline points="920,150 1000,150" fill="none" stroke="#111111" stroke-width="1.30" marker-end="url(#open)"/>
+</svg>
