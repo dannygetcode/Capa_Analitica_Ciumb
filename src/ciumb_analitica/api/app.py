@@ -14,6 +14,7 @@ ahí sale el alcance, y el que traiga la spec se ignora.
 
 from __future__ import annotations
 
+import base64
 import copy
 import hmac
 from pathlib import Path
@@ -30,6 +31,7 @@ from ciumb_analitica.api.servicio import ModoDatos, Servicio, ServicioNoConfigur
 from ciumb_analitica.directo.roles import ActorSinAcceso, rol_de
 from ciumb_analitica.directo.semilla import PLANTILLAS_SIN_FUENTE
 from ciumb_analitica.exportacion.exportador import TIPOS_MIME, FormatoNoDisponible
+from ciumb_analitica.graficos.generador import Grafico
 from ciumb_analitica.spec.modelos import Formato
 from ciumb_analitica.trazabilidad import registro
 
@@ -84,6 +86,12 @@ ServicioAutorizado = Annotated[Servicio, Depends(autorizado)]
 _ACTOR = Field(default=None, max_length=50, description="Modo directo: `user.actor` del backend del CIUMB.")
 
 
+_INCLUIR_GRAFICO = Field(
+    default=False,
+    description="Devuelve el gráfico como imagen en `graficos`. Es para el usuario: no reenviarlo a la IA.",
+)
+
+
 class PeticionPersonalizada(BaseModel):
     """Lo que envía la capa de IA (o el backend) para un informe a la medida."""
 
@@ -92,6 +100,7 @@ class PeticionPersonalizada(BaseModel):
     spec: dict = Field(description="Especificación ciumb.spec/1.0 tal como la propone la capa de IA.")
     prompt: str | None = Field(default=None, max_length=4000, description="Se guarda depurado de PII.")
     formatos: list[Formato] = Field(default=[Formato.HTML], min_length=1, max_length=5)
+    incluir_grafico: bool = _INCLUIR_GRAFICO
     id_usuario: int | None = Field(default=None, ge=1, description="Id de origen; se guarda seudonimizado.")
     actor: str | None = _ACTOR
 
@@ -103,11 +112,23 @@ class PeticionPlantilla(BaseModel):
     alcance: dict | None = Field(default=None, description="Lo agrega el backend (RF-21). En modo directo, `actor`.")
     periodo: dict | None = Field(default=None, description="{desde, hasta, corte?}; si se omite, el de la plantilla.")
     formatos: list[Formato] = Field(default=[Formato.HTML], min_length=1, max_length=5)
+    incluir_grafico: bool = _INCLUIR_GRAFICO
     id_usuario: int | None = Field(default=None, ge=1)
     actor: str | None = _ACTOR
 
 
-def _respuesta(informe: Informe, request: Request) -> dict:
+def _grafico(grafico: Grafico) -> dict:
+    imagen = base64.b64encode(grafico.png).decode("ascii")
+    return {
+        "tipo": grafico.tipo,
+        "titulo": grafico.titulo,
+        "fuente": grafico.fuente,
+        "notas": list(grafico.notas),
+        "imagen": f"data:image/png;base64,{imagen}",
+    }
+
+
+def _respuesta(informe: Informe, request: Request, incluir_grafico: bool) -> dict:
     cuerpo: dict = {
         "estado": informe.estado,
         "id_solicitud": informe.id_solicitud,
@@ -128,6 +149,8 @@ def _respuesta(informe: Informe, request: Request) -> dict:
                 for f in informe.archivos
             },
         }
+        if incluir_grafico:
+            cuerpo["graficos"] = [_grafico(g) for g in informe.ensamblado.graficos]
     return cuerpo
 
 
@@ -171,7 +194,7 @@ def informe_personalizado(peticion: PeticionPersonalizada, request: Request, ser
             ctx, spec, hoy=servicio.hoy(), formatos=peticion.formatos, prompt=peticion.prompt,
             id_usuario=peticion.id_usuario, plantillas_nombres=nombres,
         )  # fmt: skip
-    return _respuesta(informe, request)
+    return _respuesta(informe, request, peticion.incluir_grafico)
 
 
 @app.post("/informes")
@@ -198,7 +221,7 @@ def informe_de_plantilla(peticion: PeticionPlantilla, request: Request, servicio
             ctx, spec, hoy=servicio.hoy(), formatos=peticion.formatos, id_usuario=peticion.id_usuario,
             plantillas_nombres=nombres,
         )  # fmt: skip
-    return _respuesta(informe, request)
+    return _respuesta(informe, request, peticion.incluir_grafico)
 
 
 @app.get("/informes/{id_solicitud}/descargar", name="descargar")

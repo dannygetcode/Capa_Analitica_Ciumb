@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import io
 import json
+import textwrap
 from dataclasses import dataclass, field
 
 import matplotlib
@@ -224,7 +225,7 @@ def generar_grafico(
     `RevisionDatos.grafico`; `etiquetas` = código de métrica o dimensión -> nombre legible (de la capa
     semántica); `analisis` = resultado del motor o de ML cuando el gráfico lo necesita.
     Por tipo:
-      barras       1 dimensión: barras simples; 2 dimensiones: barras agrupadas (la segunda es la leyenda).
+      barras       1 categoría: horizontales; tiempo: verticales; 2 dimensiones: agrupadas (la segunda es la leyenda).
       lineas       eje x = tiempo; una serie por categoría si hay otra dimensión; con `ResultadoPronostico`
                    dibuja el pronóstico punteado y su intervalo sombreado.
       torta        usa `agrupar_otros` con `grafico.max_sectores`.
@@ -294,6 +295,8 @@ def _barras(ejes: _Ejes, ax, grafico: GraficoResuelto, analisis):
         return figura, "Indicador", "Valor", []
     x = dims[0]
     categorias_x = list(dict.fromkeys(d[x])) if x == "__tiempo" else sorted(d[x].unique())
+    if len(dims) == 1 and x != "__tiempo":
+        return _barras_horizontales(ejes, ax, figura, x, metrica)
     if len(dims) == 1:
         serie = _agregar(d, [x], metrica).reindex(categorias_x)
         ax.bar(categorias_x, serie.to_numpy(dtype=float), color=identidad.AZUL_DATOS)
@@ -315,12 +318,40 @@ def _barras(ejes: _Ejes, ax, grafico: GraficoResuelto, analisis):
                 color=color,
             )
             figura.add_bar(x=list(tabla.index), y=_lista(tabla[columna]), name=str(columna), marker_color=color)
-        ax.set_xticks(posiciones, list(tabla.index))
+        ax.set_xticks(posiciones, [textwrap.fill(str(c), 18) for c in tabla.index])
         ax.legend(title=ejes.nombre(leyenda), frameon=False)
         figura.update_layout(barmode="group", legend_title_text=ejes.nombre(leyenda))
     if len(categorias_x) > 6:
         ax.tick_params(axis="x", labelrotation=45)
     return figura, ejes.nombre(x), ejes.nombre(metrica), []
+
+
+def _numero(valor: float) -> str:
+    """12345.6 -> «12.345,6»; vacío si no hay valor."""
+    if pd.isna(valor):
+        return ""
+    texto = f"{valor:,.0f}" if float(valor).is_integer() else f"{valor:,.1f}"
+    return texto.translate(str.maketrans(",.", ".,"))
+
+
+def _barras_horizontales(ejes: _Ejes, ax, figura: go.Figure, categoria: str, metrica: str):
+    """Una barra por categoría, de mayor a menor y con su valor: los nombres largos se leen sin girarlos."""
+    serie = _agregar(ejes.datos, [categoria], metrica).sort_index().sort_values(ascending=False, kind="mergesort")
+    nombres = list(serie.index)
+    valores = serie.to_numpy(dtype=float)
+    ax.figure.set_size_inches(TAMANO[0], max(TAMANO[1], 0.32 * len(nombres)))
+    ax.set_yticks(range(len(nombres)), [textwrap.fill(str(n), 30) for n in nombres])
+    barras = ax.barh(range(len(nombres)), valores, height=0.68, color=identidad.AZUL_DATOS)
+    ax.bar_label(barras, labels=[_numero(v) for v in valores], padding=4, fontweight="bold", color=identidad.GRIS_TEXTO)
+    ax.invert_yaxis()
+    ax.margins(x=0.1)
+    ax.set_xticks([])  # cada barra ya lleva su valor
+    ax.spines["bottom"].set_visible(False)
+    figura.add_bar(
+        x=_lista(serie), y=nombres, orientation="h", marker_color=identidad.AZUL_DATOS, name=ejes.nombre(metrica)
+    )
+    figura.update_yaxes(autorange="reversed")
+    return figura, ejes.nombre(metrica), ejes.nombre(categoria), []
 
 
 def _lineas(ejes: _Ejes, ax, grafico: GraficoResuelto, analisis):
