@@ -19,6 +19,7 @@ from pathlib import Path
 from typing import Protocol
 
 import pandas as pd
+from pandas.api.types import is_numeric_dtype
 from sqlalchemy import Connection
 
 from ciumb_analitica.compilador.compilador import (
@@ -58,6 +59,9 @@ from ciumb_analitica.validador_cifras.validador import Discrepancia, Narrativa, 
 log = logging.getLogger(__name__)
 
 FUENTE_GRAFICOS = "Fuente: datawarehouse del CIUMB (esquema ana_)."
+FUENTE_DIRECTA = "Fuente: sistema del CIUMB, consulta directa."
+AVISO_ESTADO_ACTUAL = "ESTADO_ACTUAL"
+SIN_DATO = "Sin dato"
 
 
 class SpecNoReproducible(RuntimeError):  # noqa: N818 - nombre de dominio en español
@@ -76,7 +80,8 @@ class Redactor(Protocol):
 
 @dataclass(frozen=True)
 class Contexto:
-    """Dependencias de una solicitud. `lectura`: conexión de SOLO LECTURA a `ana_` (invariante 3);
+    """Dependencias de una solicitud. `lectura`: conexión de SOLO LECTURA a `ana_` o, en modo directo, a la base
+    del CIUMB (invariante 3, D-33); `fuente`: pie de los gráficos;
     `rpt`: conexión de escritura a `rpt_` (trazabilidad); `sal`: secreto de seudonimización."""
 
     capa: CapaSemantica
@@ -87,6 +92,7 @@ class Contexto:
     plantillas: Collection[str] | None = None
     limite_filas: int = LIMITE_FILAS_DEFECTO
     directorio: Path | None = None
+    fuente: str = FUENTE_GRAFICOS
 
 
 @dataclass
@@ -139,6 +145,13 @@ def _revisar(spec: SpecResuelta, resultados: dict[str, pd.DataFrame]) -> tuple[p
         grupos_suprimidos=suprimidos,
     )
     return final.datos, revision
+
+
+def _nombrar_vacios(datos: pd.DataFrame, spec: SpecResuelta) -> pd.DataFrame:
+    """Un registro sin valor en una dimensión de texto (p. ej. una empresa sin sector) se muestra como «Sin dato»,
+    igual que en el contrato (`motor.analisis`). Con vacíos y textos mezclados, el gráfico no se puede ordenar."""
+    columnas = [d.id for d in spec.dimensiones if d.id in datos.columns and not is_numeric_dtype(datos[d.id])]
+    return datos.fillna(dict.fromkeys(columnas, SIN_DATO)) if columnas else datos
 
 
 def _rango_periodo(spec: SpecResuelta, datos: pd.DataFrame) -> tuple[date, date]:
@@ -241,7 +254,7 @@ def _grafico(ctx: Contexto, datos, spec, revision, calculo: Calculo, titulo: str
             revision.grafico,
             titulo=titulo,
             etiquetas=_etiquetas(ctx.capa),
-            fuente=FUENTE_GRAFICOS,
+            fuente=ctx.fuente,
             analisis=calculo.analisis,
         )
         return grafico, None
@@ -255,6 +268,15 @@ def _corregible(codigo: str, mensaje: str, campo: str = "analisis") -> Informe:
     return Informe(estado=Estado.CORREGIBLE.value, problemas=(problema,))
 
 
+def _aviso_estado_actual(spec: SpecResuelta, capa: CapaSemantica) -> tuple[Aviso, ...]:
+    """Las métricas que son una foto de hoy no responden al periodo: el informe lo dice en vez de callarlo."""
+    fotos = [capa.metricas[m.id] for m in spec.metricas if capa.metricas[m.id].tabla.info["col_tiempo"] is None]
+    if not fotos:
+        return ()
+    nombres = ", ".join(f"«{m.nombre}»" for m in fotos)
+    return (Aviso(codigo=AVISO_ESTADO_ACTUAL, mensaje=f"{nombres}: estado actual; el periodo no lo filtra."),)
+
+
 def ejecutar_spec(
     ctx: Contexto,
     spec: SpecResuelta,
@@ -266,8 +288,9 @@ def ejecutar_spec(
     plantillas_nombres: dict[str, str] | None = None,
 ) -> Informe:
     """Pasos 8 a 18 para una spec ya resuelta (también sirve para reproducir un informe guardado, RNF-11)."""
+    fecha = fecha_solicitud or date.today()
     try:
-        plan = compilar(spec, ctx.capa, sal=ctx.sal, limite_filas=ctx.limite_filas)
+        plan = compilar(spec, ctx.capa, sal=ctx.sal, limite_filas=ctx.limite_filas, hoy=fecha)
     except ErrorCompilacion as e:
         return Informe(estado=Estado.FUERA_DE_ALCANCE.value, problemas=(
             Problema(codigo=r.ALCANCE_NO_APLICABLE, paso=4, campo="alcance", mensaje=str(e)),))  # fmt: skip
@@ -277,6 +300,7 @@ def ejecutar_spec(
         return _corregible(r.METODO_NO_APLICABLE, f"{e} Acote el periodo o agregue filtros.", "periodo")
     huella = huella_datos(resultados)
     datos, revision = _revisar(spec, resultados)
+    datos = _nombrar_vacios(datos, spec)
     try:
         calculo = calcular(
             spec,
@@ -288,9 +312,9 @@ def ejecutar_spec(
     except AnalisisNoAplicable as e:
         return _corregible(r.METODO_NO_APLICABLE, f"Con los datos del periodo no se puede aplicar el método: {e}")
 
-    avisos = tuple({(a.codigo, a.mensaje): a for a in (*avisos_validacion, *revision.avisos)}.values())
+    todos = (*avisos_validacion, *_aviso_estado_actual(spec, ctx.capa), *revision.avisos)
+    avisos = tuple({(a.codigo, a.mensaje): a for a in todos}.values())
     secciones = _con_avisos(calculo.secciones, avisos)
-    fecha = fecha_solicitud or date.today()
     contrato = empaquetar(
         spec,
         revision.grafico,

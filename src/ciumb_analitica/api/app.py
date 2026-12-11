@@ -8,6 +8,8 @@ Rutas:
   POST /informes                    plantilla base del catálogo + alcance -> informe.
   GET  /informes/{id}/descargar     archivo de una solicitud en el formato pedido (RF-16, RNF-11).
 Todas menos /salud exigen `Authorization: Bearer <SERVICIO_TOKEN>` (4.4.3).
+En modo directo (D-33) las dos rutas POST exigen además `actor`, el actor del usuario en el backend del CIUMB: de
+ahí sale el alcance, y el que traiga la spec se ignora.
 """
 
 from __future__ import annotations
@@ -24,7 +26,9 @@ from pydantic import BaseModel, ConfigDict, Field
 
 from ciumb_analitica import __version__
 from ciumb_analitica.api.flujo import Informe, SpecNoReproducible, procesar, reproducir
-from ciumb_analitica.api.servicio import Servicio, ServicioNoConfigurado, servicio_del_entorno
+from ciumb_analitica.api.servicio import ModoDatos, Servicio, ServicioNoConfigurado, servicio_del_entorno
+from ciumb_analitica.directo.roles import ActorSinAcceso, rol_de
+from ciumb_analitica.directo.semilla import PLANTILLAS_SIN_FUENTE
 from ciumb_analitica.exportacion.exportador import TIPOS_MIME, FormatoNoDisponible
 from ciumb_analitica.spec.modelos import Formato
 from ciumb_analitica.trazabilidad import registro
@@ -77,6 +81,9 @@ def autorizado(
 ServicioAutorizado = Annotated[Servicio, Depends(autorizado)]
 
 
+_ACTOR = Field(default=None, max_length=50, description="Modo directo: `user.actor` del backend del CIUMB.")
+
+
 class PeticionPersonalizada(BaseModel):
     """Lo que envía la capa de IA (o el backend) para un informe a la medida."""
 
@@ -86,16 +93,18 @@ class PeticionPersonalizada(BaseModel):
     prompt: str | None = Field(default=None, max_length=4000, description="Se guarda depurado de PII.")
     formatos: list[Formato] = Field(default=[Formato.HTML], min_length=1, max_length=5)
     id_usuario: int | None = Field(default=None, ge=1, description="Id de origen; se guarda seudonimizado.")
+    actor: str | None = _ACTOR
 
 
 class PeticionPlantilla(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
     codigo: str = Field(pattern=r"^INF-[A-Z]{3}-[0-9]{2}$")
-    alcance: dict = Field(description="Lo agrega el backend del CIUMB (RF-21).")
+    alcance: dict | None = Field(default=None, description="Lo agrega el backend (RF-21). En modo directo, `actor`.")
     periodo: dict | None = Field(default=None, description="{desde, hasta, corte?}; si se omite, el de la plantilla.")
     formatos: list[Formato] = Field(default=[Formato.HTML], min_length=1, max_length=5)
     id_usuario: int | None = Field(default=None, ge=1)
+    actor: str | None = _ACTOR
 
 
 def _respuesta(informe: Informe, request: Request) -> dict:
@@ -122,6 +131,18 @@ def _respuesta(informe: Informe, request: Request) -> dict:
     return cuerpo
 
 
+def _alcance(servicio: Servicio, actor: str | None, recibido: dict | None) -> dict | None:
+    """Alcance de la solicitud. En modo directo lo decide el actor del backend, nunca la spec (RF-21, D-33)."""
+    if servicio.modo is not ModoDatos.DIRECTO:
+        return recibido
+    if actor is None:
+        raise HTTPException(status_code=422, detail="en modo directo indique `actor`")
+    try:
+        return {"rol": rol_de(actor).value}
+    except ActorSinAcceso as e:
+        raise HTTPException(status_code=403, detail=str(e)) from e
+
+
 def _nombres_plantillas(servicio: Servicio) -> dict[str, str]:
     return {p["codigo_informe"]: p["nombre"] for p in servicio.plantillas()}
 
@@ -141,10 +162,13 @@ def catalogo(servicio: ServicioAutorizado, rol: str | None = None) -> list[dict]
 def informe_personalizado(peticion: PeticionPersonalizada, request: Request, servicio: ServicioAutorizado) -> dict:
     """Pasos 5 a 19 de la Figura 11. Si la spec no es válida responde 200 con `estado` y `problemas` para que la
     capa de IA repregunte; si es válida, con el contrato, el texto aprobado y los enlaces de descarga."""
+    spec = peticion.spec
+    if (alcance := _alcance(servicio, peticion.actor, None)) is not None:
+        spec = spec | {"alcance": alcance}
     nombres = _nombres_plantillas(servicio)
     with servicio.contexto() as ctx:
         informe = procesar(
-            ctx, peticion.spec, hoy=servicio.hoy(), formatos=peticion.formatos, prompt=peticion.prompt,
+            ctx, spec, hoy=servicio.hoy(), formatos=peticion.formatos, prompt=peticion.prompt,
             id_usuario=peticion.id_usuario, plantillas_nombres=nombres,
         )  # fmt: skip
     return _respuesta(informe, request)
@@ -154,12 +178,18 @@ def informe_personalizado(peticion: PeticionPersonalizada, request: Request, ser
 def informe_de_plantilla(peticion: PeticionPlantilla, request: Request, servicio: ServicioAutorizado) -> dict:
     """Informe de una plantilla base del catálogo con el alcance del usuario (y, si se indica, otro periodo)."""
     plantilla = next((p for p in servicio.plantillas() if p["codigo_informe"] == peticion.codigo), None)
+    if plantilla is None and servicio.modo is ModoDatos.DIRECTO and peticion.codigo in PLANTILLAS_SIN_FUENTE:
+        motivo = PLANTILLAS_SIN_FUENTE[peticion.codigo]
+        raise HTTPException(status_code=404, detail=f"{peticion.codigo} no está disponible: {motivo}")
     if plantilla is None:
         raise HTTPException(status_code=404, detail=f"no existe la plantilla activa {peticion.codigo}")
-    rol = peticion.alcance.get("rol")
+    alcance = _alcance(servicio, peticion.actor, peticion.alcance)
+    if alcance is None:
+        raise HTTPException(status_code=422, detail="indique `alcance`")
+    rol = alcance.get("rol")
     if rol not in plantilla["roles_permitidos"]:
         raise HTTPException(status_code=403, detail=f"el rol {rol} no puede usar {peticion.codigo}")
-    spec = copy.deepcopy(plantilla["spec"]) | {"alcance": peticion.alcance}
+    spec = copy.deepcopy(plantilla["spec"]) | {"alcance": alcance}
     if peticion.periodo is not None:
         spec["periodo"] = peticion.periodo
     nombres = _nombres_plantillas(servicio)

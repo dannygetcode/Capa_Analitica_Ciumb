@@ -27,3 +27,6 @@ Thumbs.db
 # Informes generados por el servicio en desarrollo
 informes_generados/
 informes_demo/
+
+# Trazabilidad local del modo directo
+rpt_motor.db*
