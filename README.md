@@ -55,6 +55,27 @@ El motor hace el resto:
 
 Si algo de la solicitud no se puede atender, no adivina: responde con la lista de problemas para repreguntar.
 
+### Cómo lo ve el usuario
+
+El asistente es una **burbuja en la esquina inferior derecha**, disponible en todas las pantallas del sistema. Al
+pulsarla se abre el chat sin salir de la página. Es un prototipo: la pantalla la construye el equipo de integración
+y los datos son sintéticos.
+
+![Asistente abierto sobre el sistema CIUMB](docs/diagramas/05-asistente-abierto.svg)
+
+1. Burbuja que abre y cierra el chat.
+2. Pregunta con palabras propias.
+3. Cómo se entendió la solicitud, para detectar un error de interpretación de un vistazo.
+4. Respuesta: gráfico, cifra principal y advertencias.
+5. Origen de las cifras.
+6. Descarga del informe completo.
+
+<details>
+<summary>Ver la burbuja cerrada</summary>
+
+![Burbuja cerrada](docs/diagramas/04-asistente-cerrado.svg)
+</details>
+
 ## Dos modos de datos
 
 Se elige con la variable `MODO_DATOS`. Todo lo demás es igual en los dos.
@@ -132,6 +153,29 @@ curl -X POST http://localhost:8000/informes/personalizado \
                 "analisis": {"metodo": "frecuencias"}}}'
 ```
 
+### El gráfico en la respuesta
+
+Con `"incluir_grafico": true`, la respuesta trae además la imagen lista para mostrar:
+
+```json
+"graficos": [{
+  "tipo": "barras",
+  "titulo": "Convenios vigentes por sector de la empresa",
+  "fuente": "Fuente: sistema del CIUMB, consulta directa.",
+  "notas": [],
+  "imagen": "data:image/png;base64,iVBORw0KGgo..."
+}]
+```
+
+`imagen` se usa tal cual: `<img :src="grafico.imagen" :alt="grafico.titulo">`. Esta es la imagen real que devuelve el
+motor con datos sintéticos:
+
+<img src="docs/diagramas/06-grafico-api.png" alt="Gráfico devuelto por la API" width="600">
+
+Es opcional porque la imagen es para el usuario: a la capa de IA solo le llega el contrato de datos.
+
+### Respuestas
+
 `actor` solo se usa en modo directo. En modo `datawarehouse` la spec lleva `alcance`.
 
 | Respuesta | Significa |
@@ -161,8 +205,8 @@ el servidor y nunca llegar al navegador.
 
 | Verificación | Resultado |
 |---|---|
-| Pruebas automáticas (Windows) | 789 pasan, 1 omitida (PDF: requiere Linux o Docker) |
-| Modo directo en MariaDB 10.11 | Sus 89 pruebas pasan |
+| Pruebas automáticas (Windows) | 804 pasan, 1 omitida (PDF: requiere Linux o Docker) |
+| Modo directo en MariaDB 10.11 | 89 pruebas pasan (antes de agregar la imagen del gráfico, que no cambia las consultas) |
 | Contenedor en modo directo | Informe y PDF por HTTP, con un usuario de solo `SELECT` |
 | Consultas sobre el esquema v3.9 original | 265 de 265 se ejecutan (esquema sin datos) |
 | Modo datawarehouse | Genera el mismo SQL que antes del modo directo |

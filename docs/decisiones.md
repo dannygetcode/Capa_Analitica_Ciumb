@@ -361,6 +361,17 @@ D-09 a D-17 se resolvieron con la opción mínima. La lista original se conserva
 - Consecuencia: de P1 a P10 solo tienen fuente P2, P7 y P8, menos de los cinco previstos. Se agregaron siete
   prompts (D1 a D7) sobre datos que sí existen. El detalle está en `docs/integracion_modo_directo.md`.
 
+### D-34 · El asistente es una burbuja flotante (2026-12-10)
+- Contexto: la Figura 16 lo muestra como una pantalla con su propio menú. En la reunión con integración se definió
+  como una burbuja en la esquina inferior derecha, y el sistema real ya tiene su barra lateral.
+- Decisión: el prototipo vigente es `docs/diagramas/05-asistente-abierto.svg`. La Figura 16 queda como referencia
+  del diseño aprobado.
+- La API devuelve la imagen del gráfico si la petición trae `incluir_grafico: true`. Va apagado por defecto porque
+  hacia la capa de IA solo viajan agregados (invariante 4) y una dispersión dibuja registros individuales.
+- Los gráficos usan los colores del prototipo (azules, negro y grises). Las barras de una sola categoría son
+  horizontales, con el valor al final.
+- Consecuencia: el contrato 2.0.0 no cambia y las peticiones existentes responden igual.
+
 ## Lista original de contradicciones y huecos (resueltos arriba)
 1. **dim_tiempo:** la Figura 7 y la Tabla 16 usan `día`/`año`; la Figura 8 usa `anio` y agrega `nombre_mes`.
    Convención del repo (sin tildes): `anio`, `dia`.

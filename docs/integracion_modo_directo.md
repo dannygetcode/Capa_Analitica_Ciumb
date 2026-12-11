@@ -57,6 +57,21 @@ navegador pudiera escribirlo, cualquiera sería administrador. Por la misma raz�
 Las descargas (`GET /informes/{id}/descargar`) solo piden el token. El sistema debe comprobar que el informe es de
 quien lo pide antes de entregarlo.
 
+### El asistente en la pantalla
+
+Prototipo en `docs/diagramas/04-asistente-cerrado.svg` y `05-asistente-abierto.svg`: un componente flotante en la
+esquina inferior derecha, montado una sola vez en la plantilla general del front. Los colores son del prototipo; el
+componente debe usar los del sistema.
+
+| Punto | Qué tener en cuenta |
+|---|---|
+| A quién mostrarlo | Solo a Administrador e Investigador. Ocultarlo no reemplaza el control del servidor |
+| A quién llama | El navegador llama al backend, y el backend al motor. El motor no habilita CORS, así que el navegador bloquea la llamada directa |
+| Descargas | Los enlaces de `descargas` exigen el token, así que el navegador no los puede abrir. El backend guarda `id_solicitud`, pide `GET /informes/{id}/descargar` y entrega el archivo |
+| Gráfico | Pedirlo con `"incluir_grafico": true`. Llega en `graficos[0].imagen`, listo para un `<img>`. La lista viene vacía si no se pudo dibujar. Lo pide el backend y **no se reenvía a la IA**: un gráfico de dispersión muestra registros individuales |
+| Espera | El informe se genera durante la petición: hay que mostrar «Calculando» y confirmar el tiempo máximo del hosting |
+| Preguntas sin respuesta | Con `corregible` o `fuera_de_alcance`, mostrar `problemas[].mensaje` como respuesta del chat |
+
 ## 2. Quién puede pedir informes
 
 | Actor en el sistema | Acceso | Rol en el motor |
