@@ -1,9 +1,9 @@
 # Backlog por sprint
 
-Estados: [x] hecho · [~] en curso · [ ] pendiente. El detalle de cada historia está en `docs/diseno/` y `docs/desarrollo.md`.
+Estados: [x] hecho · [~] en curso · [ ] pendiente. El detalle de cada historia está en `docs/diseno/`, `docs/decisiones.md` y `docs/desarrollo.md`.
 
 ## Sprint 1: preparación (hasta el 13 nov)
-- [x] S0-01 Diseño dividido en markdown con índice y verificación de palabras.
+- [x] S0-01 Diseño dividido en markdown con índice (desde el 14 dic solo queda el extracto técnico, D-35).
 - [x] S0-02 Ejemplos JSON de las Figuras 12–15 en `schemas/ejemplos/`.
 - [x] S0-03 Esqueleto del repositorio (uv, ruff, pytest, pre-commit, Docker, paquetes, `GET /salud`).
 - [x] S0-04 BD sintética de la fuente 1: DDL inferido y generador con semilla fija y defectos documentados.
@@ -28,6 +28,16 @@ Estados: [x] hecho · [~] en curso · [ ] pendiente. El detalle de cada historia
 - [x] Orquestación del flujo (`api/flujo.py`, capa de IA como puerto `Redactor`), rutas de la API con token de servicio, trazabilidad en `rpt_` y caché de narrativa por huella (D-28). P1–P10 de punta a punta en `tests/api/test_flujo.py` (modo degradado y con IA simulada).
 
 - [x] Modo directo sobre el esquema real v3.9 en MariaDB, sin ETL (D-33): 25 métricas, roles por actor, pruebas y guía de integración. Falta probarlo con los datos reales.
+- [x] Asistente como burbuja flotante: prototipo en escala de grises e imagen del gráfico en la API (D-34).
 
 ## Sprint 4 (14–19 dic): evaluación
 - [~] Pruebas de aceptación P1–P10: el resultado, el gráfico final y los avisos de la Tabla 22 ya se comprueban de punta a punta (`tests/api/test_flujo.py`). También corren por HTTP contra el servicio en Docker y PostgreSQL. Faltan las métricas de los objetivos (Tabla 2) y la IA real.
+- [x] Documentación para las demás partes: diseño reducido a lo técnico, roles en lugar de nombres y tercera persona (D-35).
+- [ ] Confirmar con la capa de IA los puntos por confirmar de `docs/interfaz_capa_ia.md` y cerrar el borrador (D-06, D-07, D-08, D-15, D-28).
+- [ ] Cliente HTTP de la capa de IA sobre el puerto `api.flujo.Redactor`, una vez cerrados los puntos 7 y 9.
+- [ ] Probar el modo directo con los datos reales del CIUMB, con el usuario de solo `SELECT` que entregue integración.
+
+## Pendiente sin sprint asignado
+- [ ] Las otras 10 plantillas base (falta la lista de las 18 priorizadas).
+- [ ] Rol de base de datos con escritura solo en `rpt_` (D-28).
+- [ ] Colores definitivos según el manual de marca (D-27).

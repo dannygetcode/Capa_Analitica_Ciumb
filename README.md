@@ -118,7 +118,7 @@ conexión (`api.flujo.Redactor`), pero el cliente de la capa de IA aún no está
 
 ![Secuencia de una solicitud](docs/diagramas/02-secuencia.svg)
 
-El diseño completo, con sus figuras, está en [docs/diseno/00_indice.md](docs/diseno/00_indice.md).
+El extracto técnico del diseño, con sus figuras, está en [docs/diseno/00_indice.md](docs/diseno/00_indice.md).
 
 ### Decisiones principales
 
@@ -210,7 +210,7 @@ el servidor y nunca llegar al navegador.
 
 | Verificación | Resultado |
 |---|---|
-| Pruebas automáticas (Windows) | 804 pasan, 1 omitida (PDF: requiere Linux o Docker) |
+| Pruebas automáticas | 805 pasan en Linux; en Windows se omite la del PDF (requiere Linux o Docker) |
 | Modo directo en MariaDB 10.11 | 89 pruebas pasan (antes de agregar la imagen del gráfico, que no cambia las consultas) |
 | Contenedor en modo directo | Informe y PDF por HTTP, con un usuario de solo `SELECT` |
 | Consultas sobre el esquema v3.9 original | 265 de 265 se ejecutan (esquema sin datos) |
@@ -282,8 +282,8 @@ Todos dentro de `src/ciumb_analitica/`. `tests/` tiene la misma estructura.
 
 ### Reparto del trabajo
 
-| Parte | Responsable |
-|---|---|
-| Motor de informes (este repositorio) | Daniel Barragán |
-| Capa de IA ([interfaz](docs/interfaz_capa_ia.md)) | Laura Valentina Maldonado |
-| Integración con el sistema CIUMB ([guía](docs/integracion_modo_directo.md)) | Juan Stiven Castro y Manuel Bonilla |
+| Parte | Responsable | Documento de referencia |
+|---|---|---|
+| Motor de informes (este repositorio) | Daniel Barragán, capa analítica | [docs/desarrollo.md](docs/desarrollo.md) |
+| Capa de IA | Práctica de la capa de IA | [docs/interfaz_capa_ia.md](docs/interfaz_capa_ia.md) |
+| Integración con el sistema CIUMB | Equipo de mantenimiento del sistema | [docs/integracion_modo_directo.md](docs/integracion_modo_directo.md) |
