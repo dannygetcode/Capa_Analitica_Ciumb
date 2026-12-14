@@ -1,19 +1,19 @@
-# Interfaz entre la capa de IA y el área analítica - BORRADOR para revisión
+# Interfaz entre la capa de IA y la capa analítica (borrador para revisión)
 
-Para: Laura Valentina Maldonado (capa de IA). De: Daniel Barragán (área analítica). Fecha: 2026-11-11.
+**Para:** capa de IA. **De:** capa analítica. **Fecha:** 2026-11-11.
 
-**Estado: borrador.** Nada de esto está cerrado hasta que lo revises. Lo que necesito de ti está al final,
-en «Puntos por confirmar». Mientras siga en borrador, cambiarlo no cuesta nada; después, cambiar el contrato
-exige subir su versión.
+**Estado: borrador.** Ningún punto queda cerrado hasta que la capa de IA lo revise. Lo que se requiere de esa
+capa está al final, en «Puntos por confirmar». Mientras el documento siga en borrador, un cambio no tiene costo;
+después, cualquier cambio del contrato exige subir su versión.
 
 Son dos documentos JSON:
 
 | | Quién lo escribe | Quién lo lee | Esquema |
 |---|---|---|---|
-| **Especificación** `ciumb.spec/1.0` | Tu capa, a partir del prompt | El área analítica | `schemas/ciumb.spec-1.0.schema.json` |
-| **Contrato** `ciumb.informe/2.0.0` | El área analítica, con las cifras ya calculadas | Tu capa, para redactar | `schemas/ciumb.informe-2.0.0.schema.json` |
+| **Especificación** `ciumb.spec/1.0` | La capa de IA, a partir del prompt | La capa analítica | `schemas/ciumb.spec-1.0.schema.json` |
+| **Contrato** `ciumb.informe/2.0.0` | La capa analítica, con las cifras ya calculadas | La capa de IA, para redactar | `schemas/ciumb.informe-2.0.0.schema.json` |
 
-Los esquemas son JSON Schema (draft 2020-12): puedes validar con cualquier librería, sin depender de este
+Los esquemas son JSON Schema (draft 2020-12): se pueden validar con cualquier librería, sin depender de este
 repositorio. Hay ejemplos válidos de los diez prompts de la Tabla 22 en `schemas/fixtures/p01.json` … `p10.json`
 y ejemplos rechazados en `schemas/fixtures/rechazados/`.
 
@@ -21,15 +21,15 @@ Tres reglas valen para los dos documentos:
 
 1. **Un campo que no esté en el esquema invalida el documento.** No hay campos libres.
 2. **Los tipos son estrictos.** `"6"` no es un entero.
-3. **Tu capa nunca escribe SQL ni calcula cifras.** Solo nombra métricas y dimensiones por su código; los
+3. **La capa de IA nunca escribe SQL ni calcula cifras.** Solo nombra métricas y dimensiones por su código; los
    códigos salen de la capa semántica publicada (`GET /semantica`), que trae nombres, descripciones y sinónimos,
    sin datos ni nombres de tablas.
 
 ---
 
-## 1. Especificación `ciumb.spec/1.0` (lo que tu capa envía)
+## 1. Especificación `ciumb.spec/1.0` (lo que envía la capa de IA)
 
-| Campo | Obligatorio | Contenido | Si lo omites |
+| Campo | Obligatorio | Contenido | Si se omite |
 |---|---|---|---|
 | `esquema` | sí | Siempre `"ciumb.spec/1.0"` | No aplica |
 | `origen` | sí | `"prompt"`, `"plantilla_base"` o `"guardada"` | No aplica |
@@ -39,8 +39,8 @@ Tres reglas valen para los dos documentos:
 | `filtros` | no | Lista de `{ "campo", "op", "valor" }`. `op`: `=`, `!=`, `>`, `>=`, `<`, `<=`, `en` (lista), `entre` (lista de dos) | Sin filtros |
 | `periodo` | no | `{ "desde", "hasta", "corte"? }`, fechas `AAAA-MM-DD` | Si hay un filtro sobre una dimensión temporal (p. ej. `periodo_academico`), ese filtro es el periodo. Si no hay ninguno, se usa el último periodo cerrado y el informe lo declara |
 | `analisis` | no | Objeto con `metodo` y sus parámetros (tabla siguiente) | `descriptiva` |
-| `grafico` | no | `{ "tipo", "origen"?, "max_sectores"?, "reemplaza"? }`. `tipo`: `barras`, `lineas`, `torta`, `dispersion`, `mapa_calor`, `histograma` | **Omítelo si el prompt no menciona un tipo**: lo elige el recomendador |
-| `alcance` | sí | `{ "rol", "facultad"?, "id_usuario"? }`. **Lo pone el backend del CIUMB, no tu capa.** Cópialo tal cual llegue | No aplica |
+| `grafico` | no | `{ "tipo", "origen"?, "max_sectores"?, "reemplaza"? }`. `tipo`: `barras`, `lineas`, `torta`, `dispersion`, `mapa_calor`, `histograma` | **Se omite si el prompt no menciona un tipo**: lo elige el recomendador |
+| `alcance` | sí | `{ "rol", "facultad"?, "id_usuario"? }`. **Lo pone el backend del CIUMB, no la capa de IA.** Se copia tal como llega | No aplica |
 | `salida` | no | `{ "formatos"?, "secciones"? }`. Formatos: `pdf`, `docx`, `xlsx`, `html`, `csv` | Vista en el chatbot |
 
 Métodos de `analisis`:
@@ -55,7 +55,7 @@ Métodos de `analisis`:
 | `chi_cuadrado` | `variables`: dos dimensiones; `alfa` | |
 | `t_student`, `mann_whitney` | `variables`: `[métrica, dimensión de dos grupos]`; `alfa` | |
 | `atipicos` | `tecnica`: `RIC` o `puntaje_z`; `k` | |
-| `pronostico` | `tecnica`: `holt` o `regresion_lineal`; `horizonte`; `nivel_confianza` | Necesita `tiempo` y al menos 12 puntos: **envía el periodo histórico completo** |
+| `pronostico` | `tecnica`: `holt` o `regresion_lineal`; `horizonte`; `nivel_confianza` | Necesita `tiempo` y al menos 12 puntos: **se debe enviar el periodo histórico completo** |
 | `segmentacion` | `tecnica`: `kmedias`; `k` (si se omite, se elige por silueta) | |
 
 `analisis.variables` **no tiene que repetir** lo que hay en `dimensiones`: `dimensiones` es lo que se dibuja y
@@ -94,22 +94,22 @@ Se rechaza por el campo `sql`, que no existe en el esquema. Otros rechazos de fo
 sin `metricas`, identificador con caracteres no permitidos, método desconocido, coordinador sin `facultad`,
 entero enviado como texto.
 
-### Qué responde el área analítica a una spec
+### Qué responde la capa analítica a una spec
 
 Pasar el esquema no basta: después la spec se valida contra la capa semántica. La respuesta es una de tres.
 
-| Resultado | Significa | Qué hace tu capa |
+| Resultado | Significa | Qué hace la capa de IA |
 |---|---|---|
 | `valida` | Sigue al cálculo. Puede traer **avisos** (p. ej. `GRAFICO_SUSTITUIDO`: se pidió torta para una serie de tiempo y se entrega en líneas; `PERIODO_POR_DEFECTO`) | Nada; los avisos llegan en el contrato como advertencias |
 | `corregible` | Falta algo o hay ambigüedad (p. ej. dos métricas parecidas). Trae la lista de problemas | Repreguntar al usuario |
 | `fuera_de_alcance` | Pide algo que la capa semántica no tiene o datos personales (P10). Trae el motivo y qué sí existe | Explicarlo al usuario |
 
-El sistema nunca adivina una métrica: si el prompt no alcanza para elegirla, no la inventes; deja que la
-validación devuelva `corregible`.
+El sistema nunca adivina una métrica: si el prompt no alcanza para elegirla, la capa de IA no la inventa y deja
+que la validación devuelva `corregible`.
 
 ---
 
-## 2. Contrato `ciumb.informe/2.0.0` (lo que tu capa recibe)
+## 2. Contrato `ciumb.informe/2.0.0` (lo que recibe la capa de IA)
 
 | Campo | Contenido |
 |---|---|
@@ -118,7 +118,7 @@ validación devuelva `corregible`.
 | `periodo` | `{ "desde", "hasta", "corte" }`, siempre completo |
 | `alcance` | `{ "rol", "facultad"? }`. Nunca trae el usuario |
 | `secciones` | Lista de `{ "id", "indicadores", "metodo", "advertencias" }` |
-| `huella_datos` | `"sha256:"` + 64 hexadecimales. Identifica los datos; sirve de llave para tu caché de narrativa |
+| `huella_datos` | `"sha256:"` + 64 hexadecimales. Identifica los datos; sirve de llave para la caché de narrativa de la capa de IA |
 
 Cada indicador:
 
@@ -127,7 +127,7 @@ Cada indicador:
 | `id` | sí | Código del indicador |
 | `valor` | sí | La cifra, sin redondear para presentación |
 | `anterior`, `variacion_pct` | no | Valor del periodo de comparación y variación porcentual |
-| `unidad` | no | `"millones COP"`, `"%"`, `"dias"`… `"proporcion"` = valor entre 0 y 1 que puedes escribir como porcentaje |
+| `unidad` | no | `"millones COP"`, `"%"`, `"dias"`… `"proporcion"` = valor entre 0 y 1 que se puede escribir como porcentaje |
 | `n` | no | Tamaño de la muestra |
 | `meta` | no | Meta, si aplica |
 | `metodo` | no | Si viene, **reemplaza** al `metodo` de la sección para ese indicador |
@@ -177,49 +177,49 @@ El esquema lo acepta, pero el filtro de PII lo bloquea antes de enviarlo: ningú
 parecer un correo, un número de documento o un NIT. Otros rechazos en la carpeta: campo desconocido en un
 indicador, huella truncada, `alcance.id_usuario`, versión distinta de 2.0.0.
 
-La lista de patrones es `PATRONES_PII` en `src/ciumb_analitica/contrato/pii.py`. El diseño pide que tu capa
+La lista de patrones es `PATRONES_PII` en `src/ciumb_analitica/contrato/pii.py`. El diseño pide que la capa de IA
 aplique **la misma lista** al prompt antes de enviarlo a un proveedor (sección 4.4.1).
 
 ---
 
-## 3. Qué pasa con el texto que devuelves
+## 3. Qué pasa con el texto que devuelve la capa de IA
 
-El validador de cifras extrae todos los números de tu narrativa y los compara con el contrato.
+El validador de cifras extrae todos los números de la narrativa y los compara con el contrato.
 
 - Acepta formato español: coma decimal, punto de miles y `%` (`412,6`, `1.250`, `13 %`).
 - Acepta cada valor tal como viene y redondeado a 0, 1 o 2 decimales, con tolerancia de media unidad del
-  último decimal que escribas. `412,6` y `413` pasan para `412.6`; `412,9` no.
+  último decimal escrito. `412,6` y `413` pasan para `412.6`; `412,9` no.
 - Un valor con `unidad: "proporcion"` (p. ej. `0.137`) se puede escribir como `13,7 %`.
 - No cuentan como cifras: los años, las fechas del periodo y los códigos de informe (`INF-INV-02`).
-- **Cualquier otro número que no esté en el contrato es una discrepancia.** No calcules sumas, diferencias ni
-  porcentajes nuevos en el texto: si hace falta una cifra, debe venir en el contrato.
-- Si hay discrepancias se te pide regenerar indicando cuáles cifras fallaron, máximo dos veces. Si persisten,
+- **Cualquier otro número que no esté en el contrato es una discrepancia.** El texto no debe calcular sumas,
+  diferencias ni porcentajes nuevos: si hace falta una cifra, debe venir en el contrato.
+- Si hay discrepancias, se pide regenerar el texto indicando cuáles cifras fallaron, máximo dos veces. Si persisten,
   el informe sale con el texto de plantilla.
 
 ---
 
-## Puntos por confirmar contigo
+## Puntos por confirmar con la capa de IA
 
-1. **`analisis.variables` separado de `dimensiones`** (así está en la Figura 14). ¿Te sirve o prefieres
-   declararlas siempre en `dimensiones`?
+1. **`analisis.variables` separado de `dimensiones`** (así está en la Figura 14). ¿Le sirve a la capa de IA o
+   prefiere declararlas siempre en `dimensiones`?
 2. **`metodo` por sección, con reemplazo opcional por indicador.** El texto del diseño lo pone por indicador y
    la Figura 12 por sección.
-3. **`periodo` opcional.** ¿Tu intérprete puede enviar siempre el periodo explícito cuando el prompt lo dice
-   («este año», «2026-2»), o prefieres que lo resolvamos nosotros?
+3. **`periodo` opcional.** ¿El intérprete de la capa de IA puede enviar siempre el periodo explícito cuando el
+   prompt lo dice («este año», «2026-2»), o prefiere que lo resuelva la capa analítica?
 4. **Granularidad `anio`** (sin tilde ni ñ) en lugar de `año`, por la convención de nombres del repositorio.
 5. **Atípicos:** anidados en `descriptiva` usan `{ "metodo": "RIC" }` (Figura 15); como análisis propio usan
-   `"tecnica": "RIC"`. ¿Lo unificamos?
-6. **Indicadores por categoría:** usamos `grupo` (general) y `mes` (como en la Figura 12). ¿Te alcanza para
-   redactar un cruce de dos dimensiones?
-7. **Formato de la narrativa que devuelves.** Propuesta mínima, ya implementada del lado analítico:
+   `"tecnica": "RIC"`. ¿Conviene unificarlo?
+6. **Indicadores por categoría:** se usan `grupo` (general) y `mes` (como en la Figura 12).
+   ¿Es suficiente para redactar un cruce de dos dimensiones?
+7. **Formato de la narrativa que devuelve la capa de IA.** Propuesta mínima, ya implementada del lado analítico:
    `{ "secciones": [ { "id", "texto" } ] }`, con los mismos `id` de sección del contrato. Este formato lo
-   defines tú; si prefieres otro, se cambia.
+   define la capa de IA; si prefiere otro, se cambia.
 8. **Respuesta a una spec no válida.** Ya está implementada: `{ "estado", "problemas": [ { "codigo", "paso",
-   "campo", "mensaje", "para", "opciones" } ] }`. `para` vale `"ia"` cuando el error es de forma y tu capa puede
+   "campo", "mensaje", "para", "opciones" } ] }`. `para` vale `"ia"` cuando el error es de forma y la capa de IA puede
    corregir la spec sin molestar al usuario, y `"usuario"` cuando hay que repreguntar; `opciones` trae los
-   códigos que sí sirven. ¿Te alcanza para armar la repregunta?
-9. **Petición de regeneración.** Tu capa recibe la narrativa anterior y la lista de cifras que fallaron:
-   `[ { "seccion", "texto", "valor", "contexto" } ]` (`texto` es la cifra tal como la escribiste y `contexto`
+   códigos que sí sirven. ¿Es suficiente para armar la repregunta?
+9. **Petición de regeneración.** La capa de IA recibe la narrativa anterior y la lista de cifras que fallaron:
+   `[ { "seccion", "texto", "valor", "contexto" } ]` (`texto` es la cifra tal como se escribió y `contexto`
    unos 30 caracteres a cada lado). Máximo dos regeneraciones.
 10. **Parámetros del análisis en el texto.** El nivel de confianza (95 %) o el alfa (0,05) no viajan como
-    indicadores; el validador los admite porque los toma de la spec. ¿Los necesitas dentro del contrato?
+    indicadores; el validador los admite porque los toma de la spec. ¿La capa de IA los necesita dentro del contrato?

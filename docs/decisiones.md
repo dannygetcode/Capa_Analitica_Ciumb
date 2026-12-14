@@ -3,11 +3,15 @@
 Formato breve tipo ADR. Cada decisión: contexto, decisión, consecuencia. Las decisiones del diseño
 (DA-01 … DA-09) están en `docs/diseno/4.4.1_componentes_decisiones_arquitectura.md` (Tabla 18).
 
-## D-01 · División del diseño con python-docx (2026-11-11)
+Estados: sin marca = vigente · **BORRADOR** = depende de la revisión de la capa de IA · **REEMPLAZADA** = ya no
+rige; se conserva por trazabilidad.
+
+## D-01 · División del diseño con python-docx (2026-11-11) · REEMPLAZADA por D-35
 - Contexto: no hay pandoc en el equipo; python-docx ya está en la Tabla 19.
 - Decisión: `herramientas/dividir_diseno.py` genera `docs/diseno/` (un archivo por sección de nivel 3 donde
   existe, de nivel 2 donde no). Las descripciones de figuras viven en `herramientas/figuras_descripciones.json`.
 - Consecuencia: los .md de sección no se editan a mano; si cambia el docx, se regeneran.
+- Actualización (2026-12-14): el docx, el script y las descripciones de figuras salieron del repositorio (D-35).
 
 ## D-02 · Controlador de PostgreSQL como extra opcional (2026-11-11)
 - Contexto: la Tabla 19 no nombra el controlador de BD y el motor del CIUMB no está confirmado.
@@ -43,10 +47,10 @@ Los 12 puntos detectados al dividir el documento quedan resueltos así. D-06 a D
 D-09 a D-17 se resolvieron con la opción mínima. La lista original se conserva al final.
 
 > **BORRADOR: frontera con la capa de IA.** `ciumb.spec/1.0` y el contrato `ciumb.informe/2.0.0` son el acuerdo
-> con la capa de IA (Laura Valentina Maldonado) y ella **aún no los ha revisado**. D-06, D-07, D-08 y D-15 son
-> por eso decisiones en borrador: pueden cambiar tras su revisión. El resumen para ella está en
-> `docs/interfaz_capa_ia.md`. Mientras sigan en borrador, un cambio pedido por ella no exige subir la versión
-> del contrato (invariante 8); una vez los apruebe, sí.
+> con la capa de IA, que **aún no los ha revisado**. D-06, D-07, D-08 y D-15 son por eso decisiones en
+> borrador: pueden cambiar tras esa revisión. El resumen para la capa de IA está en `docs/interfaz_capa_ia.md`.
+> Mientras sigan en borrador, un cambio pedido por la capa de IA no exige subir la versión del contrato
+> (invariante 8); una vez aprobados, sí.
 
 ### D-06 · `analisis.variables` y `dimensiones` son independientes (punto 7) · BORRADOR
 - Contexto: en la Figura 14 (P4) `analisis.variables` usa `estado_hito`, que no está en `dimensiones`.
@@ -276,7 +280,7 @@ D-09 a D-17 se resolvieron con la opción mínima. La lista original se conserva
 ### D-28 · Orquestación y API (BORRADOR hasta cerrar la interfaz con la capa de IA)
 - La capa de IA entra como un puerto (`api.flujo.Redactor`: `redactar(contrato)` y `regenerar(contrato,
   anterior, discrepancias)`). Sin redactor, o si falla, el informe sale con la plantilla (RF-11). El cliente HTTP
-  hacia la capa de Laura se escribe cuando ella confirme los puntos 7 y 9 de `docs/interfaz_capa_ia.md`.
+  hacia la capa de IA se escribe cuando esa capa confirme los puntos 7 y 9 de `docs/interfaz_capa_ia.md`.
 - Rutas: `GET /salud` (sin token), `GET /semantica`, `GET /informes/catalogo?rol=`, `POST /informes/personalizado`
   (`{spec, prompt?, formatos?, id_usuario?}`), `POST /informes` (`{codigo, alcance, periodo?, formatos?}`),
   `GET /informes/{id}/descargar?formato=`. Todas menos `/salud` exigen `Authorization: Bearer <SERVICIO_TOKEN>`;
@@ -372,6 +376,18 @@ D-09 a D-17 se resolvieron con la opción mínima. La lista original se conserva
 - El prototipo va en escala de grises para no sugerir colores de la interfaz. Los gráficos usan azules, negro y grises. Las barras de una sola categoría son
   horizontales, con el valor al final.
 - Consecuencia: el contrato 2.0.0 no cambia y las peticiones existentes responden igual.
+
+### D-35 · Documentación pensada para quien desarrolla (2026-12-14)
+- Contexto: el repositorio es público y lo usan otras partes del proyecto. `docs/diseno/` reproducía el documento
+  de ingeniería completo (marco teórico, introducción y bibliografía incluidos) y `docs/fuentes/` guardaba el
+  .docx original.
+- Decisión: `docs/diseno/` conserva solo lo que sirve para desarrollar (objetivos medibles, criterios de
+  validación, Tabla 8 y el capítulo 4) con la numeración original, porque el código cita sus secciones. Salen el
+  .docx, `herramientas/dividir_diseno.py` y `herramientas/figuras_descripciones.json`; el documento completo se
+  maneja fuera del repositorio.
+- La documentación nombra a las partes por su rol (capa de IA, integración con el sistema CIUMB), no por persona,
+  y está escrita en tercera persona.
+- Consecuencia: `docs/diseno/` ya no se regenera; los cambios posteriores al diseño se registran aquí.
 
 ## Lista original de contradicciones y huecos (resueltos arriba)
 1. **dim_tiempo:** la Figura 7 y la Tabla 16 usan `día`/`año`; la Figura 8 usa `anio` y agrega `nombre_mes`.
